@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>تبیین یار | ابزار تبیین و سوالات تاریخی ایران</title>
+<meta name="description" content="تبیین یار، ابزار تبیین و پاسخ به سوالات متداول تاریخی درباره ایران، با نقشه و دسته‌بندی موضوعی." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#faf7f2;
+    --card:#ffffff;
+    --ink:#1d2530;
+    --body:#3a4453;
+    --muted:#6b7280;
+    --line:#e7e0d5;
+    --accent:#a8442a;
+    --green:#2f6f63;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+
+  /* هدر */
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:rgba(250,247,242,.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{font-weight:800;font-size:17px;margin:0}
+  .brand b{color:var(--accent)}
+  .version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+
+  /* هیرو */
+  .hero{padding:28px 0 8px}
+  .hero h1{font-size:26px;line-height:1.5;margin:0 0 8px}
+  .hero p{margin:0;color:var(--body);font-size:14.5px}
+
+  .search{margin:18px 0 4px}
+  .search input{
+    width:100%;padding:13px 16px;font:inherit;font-size:14px;
+    color:var(--ink);background:var(--card);
+    border:1px solid var(--line);border-radius:12px;
+  }
+  .search input:focus{outline:2px solid var(--green);outline-offset:1px;border-color:transparent}
+
+  /* نقشه */
+  .map-card{
+    margin:18px 0 0;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:10px 10px 2px;
+  }
+  .map{position:relative}
+  .map svg{display:block;width:100%;height:auto}
+  .pin{
+    position:absolute;transform:translate(-50%,-50%);
+    width:28px;height:28px;padding:0;
+    display:grid;place-items:center;
+    font:inherit;font-size:12px;font-weight:700;
+    color:#fff;background:var(--accent);
+    border:2px solid #fff;border-radius:50%;
+    box-shadow:0 2px 8px rgba(29,37,48,.28);
+    cursor:pointer;transition:transform .15s ease, background .15s ease;
+  }
+  .pin:hover{transform:translate(-50%,-50%) scale(1.1)}
+  .pin[aria-pressed="true"]{
+    background:var(--green);
+    transform:translate(-50%,-50%) scale(1.16);
+    box-shadow:0 0 0 6px rgba(47,111,99,.16);
+  }
+  .map-note{
+    margin:8px 2px 10px;font-size:12.5px;color:var(--muted);text-align:center;min-height:20px;
+  }
+
+  /* چیپ‌ها */
+  .chips{
+    display:flex;gap:8px;overflow-x:auto;
+    padding:12px 2px 4px;margin:0 -2px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    white-space:nowrap;flex:0 0 auto;
+    font:inherit;font-size:12.5px;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px;cursor:pointer;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* بخش‌ها */
+  section{padding:26px 0 0}
+  .section-title{font-size:17px;margin:0 0 4px}
+  .section-sub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+
+  /* کارت‌ها */
+  .cards{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px;
+    transition:box-shadow .18s ease, border-color .18s ease;
+  }
+  .card[hidden]{display:none}
+  .card.is-active{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,111,99,.14)}
+  .card h3{font-size:15.5px;margin:0}
+  .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .card p{font-size:13.5px;color:var(--body);margin:8px 0 0}
+  .card .link{
+    display:inline-block;margin-top:10px;font-size:12.5px;
+    color:var(--accent);text-decoration:none;font-weight:600;
+  }
+  .card .link:hover{text-decoration:underline}
+  .empty{font-size:13px;color:var(--muted);padding:8px 2px}
+
+  /* سوالات متداول */
+  details{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;margin-bottom:10px;
+  }
+  summary{cursor:pointer;font-size:14px;font-weight:600}
+  summary::marker{color:var(--accent)}
+  details p{margin:8px 0 0;font-size:13.5px;color:var(--body)}
+
+  footer{
+    margin-top:32px;padding:22px 0 30px;
+    border-top:1px solid var(--line);
+    text-align:center;font-size:12px;color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand">تبیین <b>یار</b></p>
+    <span class="version">MVP 0.1</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="hero" style="padding-top:28px">
+      <h1>تاریخ ایران، ساده و دسته‌بندی‌شده</h1>
+      <p>تبیین یار ابزاری است برای پاسخ کوتاه و مستند به پرسش‌های متداول تاریخی؛ از تمدن‌های کهن تا دوران معاصر.</p>
+
+      <div class="search">
+        <label for="q" style="position:absolute;right:-9999px">جست‌وجو در موضوعات</label>
+        <input id="q" type="search" placeholder="جست‌وجو در موضوعات… (مثلاً صفویه)" autocomplete="off" />
+      </div>
+    </section>
+
+    <!-- نقشه -->
+    <div class="map-card">
+      <div class="map" id="map">
+        <svg viewBox="0 15 525 470" role="img" aria-label="نقشه ایران با نقاط دسته‌بندی تاریخی">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3ece1" />
+              <stop offset="1" stop-color="#e6dccb" />
+            </linearGradient>
+          </defs>
+          <path d="M8 27 L30 43 L76 34 L117 27 L158 88 L211 114 L252 107 L280 104 L321 75 L362 69 L402 85 L443 117 L476 126 L484 155 L468 194 L454 232 L468 277 L492 296 L514 341 L498 376 L506 418 L487 440 L453 475 L401 472 L374 466 L347 437 L306 437 L279 424 L238 408 L202 376 L170 331 L143 315 L129 328 L115 328 L107 296 L102 258 L61 248 L47 213 L47 181 L66 149 L47 117 L20 85 Z"
+                fill="url(#g)" stroke="#cbbfa8" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+
+        <button class="pin" data-key="elam"     style="left:23.2%;top:51.7%" aria-pressed="false" aria-label="ایلام و شوش">۱</button>
+        <button class="pin" data-key="achaem"   style="left:49.1%;top:65.3%" aria-pressed="false" aria-label="هخامنشیان">۲</button>
+        <button class="pin" data-key="khorasan" style="left:82.3%;top:23.6%" aria-pressed="false" aria-label="خراسان و جاده ابریشم">۳</button>
+        <button class="pin" data-key="safavid"  style="left:41.5%;top:48.9%" aria-pressed="false" aria-label="صفویه">۴</button>
+        <button class="pin" data-key="mashrute" style="left:14.9%;top:13.8%" aria-pressed="false" aria-label="مشروطه">۵</button>
+        <button class="pin" data-key="modern"   style="left:39.8%;top:27.9%" aria-pressed="false" aria-label="دوران معاصر">۶</button>
+      </div>
+
+      <p class="map-note" id="mapNote" aria-live="polite">برای دیدن موضوع، یک نقطه روی نقشه را انتخاب کنید.</p>
+
+      <div class="chips" id="chips">
+        <button class="chip" data-key="elam"     aria-pressed="false">۱. ایلام و شوش</button>
+        <button class="chip" data-key="achaem"   aria-pressed="false">۲. هخامنشیان</button>
+        <button class="chip" data-key="khorasan" aria-pressed="false">۳. خراسان و جاده ابریشم</button>
+        <button class="chip" data-key="safavid"  aria-pressed="false">۴. صفویه</button>
+        <button class="chip" data-key="mashrute" aria-pressed="false">۵. مشروطه</button>
+        <button class="chip" data-key="modern"   aria-pressed="false">۶. دوران معاصر</button>
+      </div>
+    </div>
+
+    <!-- کارت‌ها -->
+    <section>
+      <h2 class="section-title">موضوعات</h2>
+      <p class="section-sub">هر دسته شامل پرسش‌های پرتکرار و پاسخ کوتاه است.</p>
+
+      <div class="cards" id="cards">
+        <article class="card" id="card-elam" data-key="elam">
+          <h3>ایلام و شوش</h3>
+          <div class="meta">حدود ۳۲۰۰ تا ۵۳۹ پ.م · خوزستان</div>
+          <p>شوش و چغازنبیل از کهن‌ترین مراکز تمدنی فلات ایران‌اند؛ خط ایلامی و معماری زیگورات از شاخصه‌های آن است.</p>
+          <a class="link" href="#faq">پرسش‌های این دسته →</a>
+        </article>
+
+        <article class="card" id="card-achaem" data-key="achaem">
+          <h3>هخامنشیان</h3>
+          <div class="meta">۵۵۰ تا ۳۳۰ پ.م · فارس</div>
+          <p>پاسارگاد و تخت جمشید یادگار نخستین شاهنشاهی بزرگ ایران‌اند؛ کتیبه‌ها و راه شاهی تصویر روشنی از اداره کشور می‌دهند.</p>
+          <a class="link" href="#faq">پرسش‌های این دسته →</a>
+        </article>
+
+        <article class="card" id="card-khorasan" data-key="khorasan">
+          <h3>خراسان و جاده ابریشم</h3>
+          <div class="meta">سده‌های میانه · شمال شرق</div>
+          <p>خراسان بزرگ گلوگاه تجارت شرق و غرب بود؛ نیشابور، مرو و توس از کانون‌های علمی و فرهنگی آن به شمار می‌رفتند.</p>
+          <a class="link" href="#faq">پرسش‌های این دسته →</a>
+        </article>
+
+        <article class="card" id="card-safavid" data-key="safavid">
+          <h3>صفویه</h3>
+          <div class="meta">۹۰۷ تا ۱۱۴۸ ق · اصفهان</div>
+          <p>با تشکیل دولت صفوی، ایران بار دیگر وحدت سیاسی یافت؛ اصفهان به پایتختی رسید و معماری و هنر آن دوره زبانزد شد.</p>
+          <a class="link" href="#faq">پرسش‌های این دسته →</a>
+        </article>
+
+        <article class="card" id="card-mashrute" data-key="mashrute">
+          <h3>مشروطه</h3>
+          <div class="meta">۱۲۸۵ ش · تبریز و تهران</div>
+          <p>جنبش مشروطیت خواستار قانون و مجلس شد؛ تبریز در مقاومت‌های آن دوره نقش محوری داشت.</p>
+          <a class="link" href="#faq">پرسش‌های این دسته →</a>
+        </article>
+
+        <article class="card" id="card-modern" data-key="modern">
+          <h3>دوران معاصر</h3>
+          <div class="meta">سده ۱۴ ش · تهران</div>
+          <p>تحولات سیاسی، اجتماعی و اقتصادی سده اخیر ایران، با پرسش‌های پرتکرار درباره نهادها، قانون و جامعه.</p>
+          <a class="link" href="#faq">پرسش‌های این دسته →</a>
+        </article>
+      </div>
+
+      <p class="empty" id="empty" hidden>موضوعی با این عبارت پیدا نشد.</p>
+    </section>
+
+    <!-- سوالات متداول -->
+    <section id="faq">
+      <h2 class="section-title">سوالات متداول</h2>
+      <p class="section-sub">پاسخ‌های کوتاه به پرسش‌های عمومی درباره محتوا و روش کار.</p>
+
+      <details>
+        <summary>تبیین یار چه تفاوتی با یک دانشنامه دارد؟</summary>
+        <p>هدف ما پاسخ کوتاه و قابل فهم به پرسش‌های پرتکرار است، نه شرح کامل رویدادها؛ برای جزئیات بیشتر منابع معرفی می‌شود.</p>
+      </details>
+
+      <details>
+        <summary>محتوا بر چه مبنایی دسته‌بندی شده است؟</summary>
+        <p>بر پایه دوره تاریخی و پهنه جغرافیایی مرتبط، تا کاربر از نقشه به موضوع و از موضوع به پرسش برسد.</p>
+      </details>
+
+      <details>
+        <summary>آیا محتوا برای دانش‌آموزان مناسب است؟</summary>
+        <p>زبان پاسخ‌ها ساده و کوتاه است و می‌تواند نقطه شروع مطالعه باشد؛ برای پژوهش دقیق‌تر، منابع تخصصی توصیه می‌شود.</p>
+      </details>
+
+      <details>
+        <summary>چطور می‌توانم مشارکت کنم؟</summary>
+        <p>پروژه در مرحله MVP است. پیشنهاد موضوع، اصلاح متن یا گزارش خطا از طریق مخزن گیت‌هاب پذیرفته می‌شود.</p>
+      </details>
+    </section>
+
+    <footer>
+      تبیین یار · نسخه MVP ۰.۱ · ساخته‌شده با JAMStack
+    </footer>
+  </div>
+</main>
+
+<script>
+(function () {
+  var pins  = Array.prototype.slice.call(document.querySelectorAll('.pin'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var note  = document.getElementById('mapNote');
+  var q     = document.getElementById('q');
+  var empty = document.getElementById('empty');
+
+  function labelFor(key) {
+    var el = document.querySelector('.chip[data-key="' + key + '"]');
+    return el ? el.textContent.replace(/^\s*\S+\.\s*/, '') : '';
+  }
+
+  function select(key, scroll) {
+    pins.concat(chips).forEach(function (el) {
+      el.setAttribute('aria-pressed', String(el.dataset.key === key));
+    });
+
+    cards.forEach(function (c) {
+      c.classList.toggle('is-active', c.dataset.key === key);
+    });
+
+    if (!key) {
+      note.textContent = 'برای دیدن موضوع، یک نقطه روی نقشه را انتخاب کنید.';
+    } else {
+      note.textContent = 'موضوع انتخاب‌شده: ' + labelFor(key);
+      if (scroll) {
+        var target = document.getElementById('card-' + key);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  function toggle(key, scroll) {
+    var current = document.querySelector('.pin[aria-pressed="true"]');
+    select(current && current.dataset.key === key ? null : key, scroll);
+  }
+
+  pins.forEach(function (p) {
+    p.addEventListener('click', function () { toggle(p.dataset.key, true); });
+  });
+
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { toggle(c.dataset.key, true); });
+  });
+
+  q.addEventListener('input', function () {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+
+    cards.forEach(function (c) {
+      var hit = !term || c.textContent.toLowerCase().indexOf(term) > -1;
+      c.hidden = !hit;
+      if (hit) shown++;
+    });
+
+    empty.hidden = shown > 0;
+  });
+})();
+</script>
+</body>
+</html>
