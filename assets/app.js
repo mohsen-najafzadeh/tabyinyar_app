@@ -179,7 +179,6 @@
 
   var el = {
     card:     document.getElementById('levelCard'),
-    avatar:   document.getElementById('avatar'),
     name:     document.getElementById('welcomeName'),
     levelTxt: document.getElementById('userLevel'),
     points:   document.getElementById('userPoints'),
@@ -461,7 +460,6 @@
      ============================================================ */
   function setUser(fullName, initial, userId) {
     if (el.name) el.name.textContent = fullName;
-    if (el.avatar) el.avatar.textContent = initial;
 
     var hName = document.getElementById('hName');
     var hAvatar = document.getElementById('hAvatar');
