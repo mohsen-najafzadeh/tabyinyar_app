@@ -61,6 +61,50 @@
     });
   });
 
+  /* ---------- تم روشن/تیره ---------- */
+  var THEME_KEY = 'tabyinyar:theme';
+  var themeBtn = document.getElementById('themeBtn');
+  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyTheme(mode, persist) {
+    if (mode === 'dark') document.documentElement.dataset.theme = 'dark';
+    else document.documentElement.removeAttribute('data-theme');
+
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(mode === 'dark'));
+      themeBtn.setAttribute('aria-label', mode === 'dark' ? 'تغییر به نمایش روشن' : 'تغییر به نمایش تیره');
+    }
+
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', mode === 'dark' ? '#0a0d12' : '#f6f1e8');
+    }
+
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, mode); } catch (e) {}
+    }
+
+    if (wa) {
+      try {
+        if (typeof wa.setHeaderColor === 'function') {
+          wa.setHeaderColor(mode === 'dark' ? '#0a0d12' : '#f6f1e8');
+        }
+        if (typeof wa.setBackgroundColor === 'function') {
+          wa.setBackgroundColor(mode === 'dark' ? '#0a0d12' : '#f6f1e8');
+        }
+      } catch (e) { /* خارج از ایتا */ }
+    }
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
   /* ---------- توست مشترک ---------- */
   var toastEl = document.getElementById('toast');
   var toastTimer;
@@ -448,8 +492,12 @@
         }
       }
 
-      if (typeof wa.setHeaderColor === 'function') wa.setHeaderColor('#0a0d12');
-      if (typeof wa.setBackgroundColor === 'function') wa.setBackgroundColor('#0a0d12');
+      if (typeof wa.setHeaderColor === 'function') {
+        wa.setHeaderColor(currentTheme() === 'dark' ? '#0a0d12' : '#f6f1e8');
+      }
+      if (typeof wa.setBackgroundColor === 'function') {
+        wa.setBackgroundColor(currentTheme() === 'dark' ? '#0a0d12' : '#f6f1e8');
+      }
       if (typeof wa.expand === 'function') wa.expand();
       if (typeof wa.ready === 'function') wa.ready();
       if (typeof wa.enableClosingConfirmation === 'function') wa.enableClosingConfirmation();
@@ -479,6 +527,7 @@
   }
 
   /* ---------- راه‌اندازی ---------- */
+  applyTheme(currentTheme(), false);
   var hasSaved = loadState();
   initEitaa(hasSaved);
   render(true);

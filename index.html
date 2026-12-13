@@ -3,16 +3,24 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0a0d12" />
+<meta name="theme-color" content="#f6f1e8" />
 <title>تبیین یار | تاریخ ایران، ساده و دسته‌بندی‌شده</title>
 <meta name="description" content="تبیین یار، ابزار تبیین و پاسخ کوتاه به پرسش‌های متداول تاریخی ایران؛ با نقشه تعاملی، دسته‌بندی موضوعی و ۵ سطح کاربری." />
 <meta property="og:title" content="تبیین یار" />
 <meta property="og:description" content="تاریخ ایران را بفهم، نه فقط حفظ کن." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0d12'/%3E%3Cg fill='none' stroke='%23e6b76a' stroke-width='2'%3E%3Crect x='9' y='9' width='14' height='14'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f6f1e8'/%3E%3Cg fill='none' stroke='%2399661f' stroke-width='2'%3E%3Crect x='9' y='9' width='14' height='14'/%3E%3Crect x='9' y='9' width='14' height='14' transform='rotate(45 16 16)'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/style.css" />
+<script>
+  /* اعمال تم ذخیره‌شده پیش از رندر (پیش‌فرض روشن) */
+  try {
+    if (localStorage.getItem('tabyinyar:theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch (e) {}
+</script>
 <!-- کیت توسعه برنامک ایتا -->
 <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 </head>
@@ -35,11 +43,23 @@
       <span class="brand-text">تبیین<em>یار</em></span>
     </a>
 
-    <button class="user-chip" id="huser" type="button" aria-label="اطلاعات کاربر">
-      <span class="user-dot" id="hDot" hidden></span>
-      <span class="user-name" id="hName">مهمان</span>
-      <span class="user-avatar" id="hAvatar">م</span>
-    </button>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="تغییر به نمایش تیره" aria-pressed="false" title="تغییر نمایش">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+        </svg>
+      </button>
+
+      <button class="user-chip" id="huser" type="button" aria-label="اطلاعات کاربر">
+        <span class="user-dot" id="hDot" hidden></span>
+        <span class="user-name" id="hName">مهمان</span>
+        <span class="user-avatar" id="hAvatar">م</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -80,18 +100,18 @@
       <svg class="art-svg" viewBox="0 0 420 470">
         <defs>
           <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#f4d9a6" />
-            <stop offset="1" stop-color="#c9903f" />
+            <stop offset="0" class="stop-gold-a" />
+            <stop offset="1" class="stop-gold-b" />
           </linearGradient>
           <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#9fe9db" />
-            <stop offset="1" stop-color="#3f9d8e" />
+            <stop offset="0" class="stop-teal-a" />
+            <stop offset="1" class="stop-teal-b" />
           </linearGradient>
         </defs>
         <g fill="none" stroke-linecap="round">
           <path d="M96 436V214Q96 96 210 42Q324 96 324 214V436" stroke="url(#gGold)" stroke-width="2" opacity=".95" />
           <path d="M126 436V220Q126 116 210 68Q294 116 294 220V436" stroke="url(#gTeal)" stroke-width="1.3" opacity=".55" />
-          <path d="M156 436V226Q156 136 210 94Q264 136 264 226V436" stroke="#f4d9a6" stroke-width="1" opacity=".3" />
+          <path d="M156 436V226Q156 136 210 94Q264 136 264 226V436" class="art-stroke-soft" stroke-width="1" opacity=".3" />
           <path d="M64 436h292" stroke="url(#gGold)" stroke-width="1.4" opacity=".5" />
           <path d="M84 452h252" stroke="url(#gTeal)" stroke-width="1" opacity=".3" />
           <g transform="translate(210 212)" stroke="url(#gGold)" stroke-width="1.1" opacity=".85">
@@ -100,7 +120,7 @@
             <circle r="36" stroke-dasharray="2 7" opacity=".8" />
             <circle r="6" fill="url(#gGold)" stroke="none" />
           </g>
-          <g fill="#f4d9a6" opacity=".5">
+          <g class="art-dot">
             <circle cx="210" cy="330" r="2.5" />
             <circle cx="210" cy="366" r="1.5" />
             <circle cx="210" cy="396" r="1" />
@@ -201,16 +221,15 @@
           <svg viewBox="0 15 525 470" role="img" aria-label="نقشه ایران با نقاط دسته‌بندی تاریخی">
             <defs>
               <linearGradient id="mapFill" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="rgba(230,183,106,.22)" />
-                <stop offset="1" stop-color="rgba(111,208,191,.10)" />
+                <stop offset="0" class="map-stop-a" />
+                <stop offset="1" class="map-stop-b" />
               </linearGradient>
               <filter id="mapGlow" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#e6b76a" flood-opacity=".28" />
+                <feDropShadow class="map-glow" dx="0" dy="0" stdDeviation="8" flood-opacity=".28" />
               </filter>
             </defs>
-            <path d="M8 27 L30 43 L76 34 L117 27 L158 88 L211 114 L252 107 L280 104 L321 75 L362 69 L402 85 L443 117 L476 126 L484 155 L468 194 L454 232 L468 277 L492 296 L514 341 L498 376 L506 418 L487 440 L453 475 L401 472 L374 466 L347 437 L306 437 L279 424 L238 408 L202 376 L170 331 L143 315 L129 328 L115 328 L107 296 L102 258 L61 248 L47 213 L47 181 L66 149 L47 117 L20 85 Z"
-              fill="url(#mapFill)" stroke="rgba(230,183,106,.6)" stroke-width="1.6"
-              stroke-linejoin="round" filter="url(#mapGlow)" />
+            <path class="map-shape" d="M8 27 L30 43 L76 34 L117 27 L158 88 L211 114 L252 107 L280 104 L321 75 L362 69 L402 85 L443 117 L476 126 L484 155 L468 194 L454 232 L468 277 L492 296 L514 341 L498 376 L506 418 L487 440 L453 475 L401 472 L374 466 L347 437 L306 437 L279 424 L238 408 L202 376 L170 331 L143 315 L129 328 L115 328 L107 296 L102 258 L61 248 L47 213 L47 181 L66 149 L47 117 L20 85 Z"
+              fill="url(#mapFill)" stroke-width="1.6" stroke-linejoin="round" filter="url(#mapGlow)" />
           </svg>
 
           <button class="pin" data-cat="elam"     style="left:23.2%;top:51.7%" aria-pressed="false" aria-label="ایلام و شوش">۱</button>
