@@ -316,14 +316,15 @@
         <div class="level-actions">
           <button class="btn btn-primary" id="answerBtn" type="button">پاسخ درست (+۲۵)</button>
           <button class="btn btn-ghost" id="wrongBtn" type="button">پاسخ نادرست (+۵)</button>
+          <button class="btn btn-ghost" id="shareBtn" type="button">اشتراک‌گذاری نتیجه</button>
           <span class="toast" id="toast" role="status" aria-live="polite"></span>
         </div>
 
         <div class="badges">
           <span class="badge-item">🔥 ۴ روز پیاپی</span>
-          <span class="badge-item">🎯 ۱۰ پاسخ درست</span>
+          <span class="badge-item" id="badge10">🎯 ۱۰ پاسخ درست</span>
           <span class="badge-item locked">🧭 کشف ۳ دسته</span>
-          <span class="badge-item locked">🏛 ۵۰ پاسخ درست</span>
+          <span class="badge-item locked" id="badge50">🏛 ۵۰ پاسخ درست</span>
         </div>
       </div>
     </section>
@@ -509,7 +510,7 @@
 </script>
 
 <script>
-/* سطح کاربری و امتیاز — نسخه نمایشی (گرافیک) */
+/* سطح کاربری و امتیاز */
 (function () {
   var LEVELS = [
     { min: 0,    name: 'رهرو' },
@@ -519,6 +520,12 @@
     { min: 1000, name: 'تبیین‌گر' }
   ];
 
+  /* آدرس API ذخیره امتیاز (اختیاری) — نمونه در پوشه server */
+  var SCORE_API = '';
+
+  var STORE_KEY = 'tabyinyar:score:v1';
+
+  /* مقادیر نمایشی برای اولین بازدید بیرون از ایتا */
   var state = { points: 240, answered: 18, correct: 15 };
 
   var el = {
@@ -558,6 +565,47 @@
     toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2400);
   }
 
+  /* ذخیره محلی امتیاز */
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return false;
+      var saved = JSON.parse(raw);
+      if (typeof saved.points === 'number' &&
+          typeof saved.answered === 'number' &&
+          typeof saved.correct === 'number') {
+        state = saved;
+      }
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* بازخورد لمسی ایتا */
+  function haptic(kind) {
+    try {
+      if (!wa || !wa.HapticFeedback) return;
+      if (kind === 'success') wa.HapticFeedback.notificationOccurred('success');
+      else if (kind === 'tap') wa.HapticFeedback.selectionChanged();
+      else wa.HapticFeedback.impactOccurred('light');
+    } catch (e) {}
+  }
+
+  /* ارسال امتیاز به سرور (اگر API تنظیم شده باشد) */
+  function syncScore(isCorrect) {
+    if (!SCORE_API || !wa || !wa.initData) return;
+    try {
+      fetch(SCORE_API.replace(/\/+$/, '') + '/answer', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ initData: wa.initData, correct: isCorrect })
+      }).catch(function () { /* آفلاین: امتیاز محلی معتبر است */ });
+    } catch (e) {}
+  }
+
   function render() {
     var i = levelIndex(state.points);
     var cur = LEVELS[i];
@@ -587,7 +635,12 @@
 
     el.correct.textContent = fa(state.correct);
     el.total.textContent = fa(state.answered);
-    el.accuracy.textContent = fa(Math.round(state.correct / state.answered * 100)) + '٪';
+    el.accuracy.textContent = fa(state.answered ? Math.round(state.correct / state.answered * 100) : 0) + '٪';
+
+    var b10 = document.getElementById('badge10');
+    var b50 = document.getElementById('badge50');
+    if (b10) b10.classList.toggle('locked', state.correct < 10);
+    if (b50) b50.classList.toggle('locked', state.correct < 50);
   }
 
   function answer(isCorrect) {
@@ -601,6 +654,8 @@
       state.points += 5;
     }
 
+    saveState();
+    syncScore(isCorrect);
     render();
 
     var after = levelIndex(state.points);
@@ -608,14 +663,50 @@
       el.card.classList.remove('pulse');
       void el.card.offsetWidth;
       el.card.classList.add('pulse');
+      haptic('success');
       toast('🎉 به سطح ' + LEVELS[after].name + ' رسیدی');
     } else {
+      haptic('light');
       toast(isCorrect ? '+۲۵ امتیاز' : '+۵ امتیاز (تلاش)');
+    }
+  }
+
+  /* اشتراک‌گذاری نتیجه طبق مستندات ایتا */
+  function shareResult() {
+    var i = levelIndex(state.points);
+    var text = 'من در تبیین‌یار به سطح «' + LEVELS[i].name + '» با ' + fa(state.points) + ' امتیاز رسیدم. تو هم امتحان کن:';
+    var link = location.href.split('#')[0];
+
+    var inEitaa = !!(wa && typeof wa.openEitaaLink === 'function' &&
+                     wa.initDataUnsafe && wa.initDataUnsafe.user);
+
+    if (inEitaa) {
+      try {
+        wa.openEitaaLink(
+          'https://eitaa.com/share/url?url=' + encodeURIComponent(link) +
+          '&text=' + encodeURIComponent(text)
+        );
+        return;
+      } catch (e) { /* ادامه با گزینه‌های مرورگر */ }
+    }
+
+    if (navigator.share) {
+      navigator.share({ title: 'تبیین یار', text: text, url: link }).catch(function () {});
+      return;
+    }
+
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text + ' ' + link)
+        .then(function () { toast('متن اشتراک‌گذاری کپی شد'); })
+        .catch(function () { toast('اشتراک‌گذاری در این مرورگر ممکن نیست'); });
+    } else {
+      toast('اشتراک‌گذاری در این مرورگر ممکن نیست');
     }
   }
 
   document.getElementById('answerBtn').addEventListener('click', function () { answer(true); });
   document.getElementById('wrongBtn').addEventListener('click', function () { answer(false); });
+  document.getElementById('shareBtn').addEventListener('click', shareResult);
 
   /* کاربر ایتا: نام در سربرگ و در کارت امتیاز */
   var wa = null;
@@ -632,7 +723,7 @@
     if (userId) hAvatar.title = 'شناسه کاربر: ' + userId;
   }
 
-  function initEitaa() {
+  function initEitaa(hasSaved) {
     try {
       wa = window.Eitaa && window.Eitaa.WebApp;
       if (!wa) return;
@@ -643,6 +734,12 @@
         if (full) {
           setUser(full, full.charAt(0), user.id);
           document.getElementById('hDot').hidden = false;
+        }
+
+        /* کاربر واقعی ایتا از صفر شروع می‌کند (اگر امتیازی ذخیره نشده باشد) */
+        if (!hasSaved) {
+          state = { points: 0, answered: 0, correct: 0 };
+          saveState();
         }
       }
 
@@ -674,7 +771,7 @@
     if (level) level.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
-  initEitaa();
+  initEitaa(loadState());
   render();
 })();
 </script>
