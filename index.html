@@ -65,149 +65,94 @@
 
 <main id="main">
 
-  <!-- هیرو -->
-  <section class="hero shell" id="top" aria-labelledby="heroTitle">
-    <div class="hero-copy">
-      <p class="eyebrow reveal">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        برنامک ایتا · MVP ۰.۱
+  <!-- ورود ساده -->
+  <section class="welcome shell" id="top" aria-labelledby="welcomeTitle">
+    <div class="welcome-card reveal" id="levelCard">
+      <span class="avatar avatar-lg" id="avatar" aria-hidden="true">م</span>
+
+      <h1 id="welcomeTitle">سلام، <span id="welcomeName">مهمان</span></h1>
+
+      <p class="welcome-meta">
+        <span id="userLevel">سطح ۱ · رهرو</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <span id="userPoints">۰ امتیاز</span>
       </p>
 
-      <h1 id="heroTitle" class="reveal" style="--d:60ms">
-        تاریخ ایران را <span class="grad">بفهم</span>،<br />
-        نه فقط حفظ کن.
-      </h1>
+      <p class="welcome-lede">از سطح رهرو شروع می‌کنی؛ با هر پاسخ درست یک پله بالاتر می‌روی.</p>
 
-      <p class="hero-lede reveal" style="--d:120ms">
-        تبیین‌یار مجموعه‌ای است از پاسخ‌های کوتاه، روشن و دسته‌بندی‌شده به پرسش‌های
-        پرتکرار تاریخی؛ با نقشه‌ای که هر موضوع را به جغرافیای خودش وصل می‌کند.
-      </p>
+      <p class="steps-label">مسیر پیشرفت</p>
 
-      <div class="hero-actions reveal" style="--d:180ms">
-        <a class="btn btn-primary" href="#topics">شروع کاوش</a>
-        <a class="btn btn-ghost" href="#dashboard">سطح من</a>
+      <div class="steps" id="track" role="list" aria-label="مسیر پیشرفت تا تبیین‌گر">
+        <div class="step" role="listitem" data-step="0"><span class="dot">۱</span><span class="nm">رهرو</span><span class="th">۰</span></div>
+        <div class="step" role="listitem" data-step="1"><span class="dot">۲</span><span class="nm">پرسشگر</span><span class="th">۱۰۰</span></div>
+        <div class="step" role="listitem" data-step="2"><span class="dot">۳</span><span class="nm">پژوهشگر</span><span class="th">۳۰۰</span></div>
+        <div class="step" role="listitem" data-step="3"><span class="dot">۴</span><span class="nm">تحلیل‌گر</span><span class="th">۶۰۰</span></div>
+        <div class="step" role="listitem" data-step="4"><span class="dot">۵</span><span class="nm">تبیین‌گر</span><span class="th">۱۰۰۰</span></div>
       </div>
 
-      <ul class="hero-meta reveal" style="--d:240ms">
-        <li>۶ دسته موضوعی</li>
-        <li>۵ سطح کاربری</li>
-        <li>بدون ثبت‌نام اضافه</li>
-      </ul>
-    </div>
+      <div class="xp">
+        <div class="xp-row">
+          <span id="xpText">۱۰۰ امتیاز تا سطح پرسشگر</span>
+          <b id="xpPct">۰٪</b>
+        </div>
+        <div class="bar" id="xpWrap" role="progressbar" aria-label="پیشرفت سطح" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <i id="xpBar"></i>
+        </div>
+      </div>
 
-    <div class="hero-art reveal" style="--d:160ms" aria-hidden="true">
-      <span class="art-glow"></span>
-      <svg class="art-svg" viewBox="0 0 420 470">
-        <defs>
-          <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" class="stop-gold-a" />
-            <stop offset="1" class="stop-gold-b" />
-          </linearGradient>
-          <linearGradient id="gTeal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" class="stop-teal-a" />
-            <stop offset="1" class="stop-teal-b" />
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke-linecap="round">
-          <path d="M96 436V214Q96 96 210 42Q324 96 324 214V436" stroke="url(#gGold)" stroke-width="2" opacity=".95" />
-          <path d="M126 436V220Q126 116 210 68Q294 116 294 220V436" stroke="url(#gTeal)" stroke-width="1.3" opacity=".55" />
-          <path d="M156 436V226Q156 136 210 94Q264 136 264 226V436" class="art-stroke-soft" stroke-width="1" opacity=".3" />
-          <path d="M64 436h292" stroke="url(#gGold)" stroke-width="1.4" opacity=".5" />
-          <path d="M84 452h252" stroke="url(#gTeal)" stroke-width="1" opacity=".3" />
-          <g transform="translate(210 212)" stroke="url(#gGold)" stroke-width="1.1" opacity=".85">
-            <rect x="-27" y="-27" width="54" height="54" />
-            <rect x="-27" y="-27" width="54" height="54" transform="rotate(45)" />
-            <circle r="36" stroke-dasharray="2 7" opacity=".8" />
-            <circle r="6" fill="url(#gGold)" stroke="none" />
-          </g>
-          <g class="art-dot">
-            <circle cx="210" cy="330" r="2.5" />
-            <circle cx="210" cy="366" r="1.5" />
-            <circle cx="210" cy="396" r="1" />
-          </g>
-        </g>
-      </svg>
-
-      <span class="float-chip c1">۵ سطح</span>
-      <span class="float-chip c2">۶ دسته</span>
-      <span class="float-chip c3">+۲۵ امتیاز</span>
+      <div class="welcome-actions">
+        <a class="btn btn-primary" href="#topics">شروع کاوش</a>
+        <button class="btn btn-icon" id="shareBtn" type="button" aria-label="اشتراک‌گذاری نتیجه">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
+            <path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4" />
+          </svg>
+        </button>
+        <span class="toast" id="toast" role="status" aria-live="polite"></span>
+      </div>
     </div>
   </section>
 
-  <!-- داشبورد: بنتو گرید -->
+  <!-- داشبورد -->
   <section class="shell dashboard" id="dashboard" aria-labelledby="dashTitle">
     <div class="section-head reveal">
       <p class="eyebrow">داشبورد</p>
-      <h2 id="dashTitle">مسیر یادگیری تو</h2>
-      <p class="section-sub">با هر پاسخ درست امتیاز بگیر و به سطح بالاتر برو.</p>
+      <h2 id="dashTitle">آمار و کاوش</h2>
+      <p class="section-sub">امتیاز و دقت پاسخ‌ها، نقشه موضوعات و دسته‌ی انتخابی.</p>
     </div>
 
     <div class="bento">
 
-      <!-- سطح کاربر -->
-      <div class="panel level-card reveal" id="levelCard">
-        <div class="level-top">
-          <span class="avatar" id="avatar">م</span>
-          <div class="who">
-            <p class="name" id="userName">کاربر مهمان</p>
-            <p class="sub" id="userLevel">سطح ۱ · رهرو</p>
+      <!-- آمار -->
+      <div class="panel stats-card reveal">
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-ico">✓</span>
+            <div class="stat-body"><b id="statCorrect">۰</b><span>پاسخ درست</span></div>
           </div>
-          <span class="pill pill-gold" id="userPoints">۰ امتیاز</span>
-        </div>
-
-        <div class="xp">
-          <div class="xp-row">
-            <span id="xpText">۰ امتیاز تا سطح بعد</span>
-            <b id="xpPct">۰٪</b>
+          <div class="stat">
+            <span class="stat-ico">✎</span>
+            <div class="stat-body"><b id="statTotal">۰</b><span>کل پاسخ‌ها</span></div>
           </div>
-          <div class="bar" id="xpWrap" role="progressbar" aria-label="پیشرفت سطح" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <i id="xpBar"></i>
+          <div class="stat">
+            <span class="stat-ico">%</span>
+            <div class="stat-body"><b id="statAccuracy">۰٪</b><span>دقت پاسخ‌ها</span></div>
           </div>
         </div>
 
-        <div class="steps" id="track">
-          <div class="step" data-step="0"><span class="dot">۱</span><span class="nm">رهرو</span><span class="th">۰</span></div>
-          <div class="step" data-step="1"><span class="dot">۲</span><span class="nm">پرسشگر</span><span class="th">۱۰۰</span></div>
-          <div class="step" data-step="2"><span class="dot">۳</span><span class="nm">پژوهشگر</span><span class="th">۳۰۰</span></div>
-          <div class="step" data-step="3"><span class="dot">۴</span><span class="nm">تحلیل‌گر</span><span class="th">۶۰۰</span></div>
-          <div class="step" data-step="4"><span class="dot">۵</span><span class="nm">تبیین‌گر</span><span class="th">۱۰۰۰</span></div>
-        </div>
+        <p class="hint">هر پاسخ درست <b>۲۵</b> امتیاز و پاسخ نادرست <b>۵</b> امتیاز دارد.</p>
 
-        <div class="level-actions">
-          <button class="btn btn-primary btn-sm" id="answerBtn" type="button">پاسخ درست <span class="btn-tag">+۲۵</span></button>
-          <button class="btn btn-ghost btn-sm" id="wrongBtn" type="button">نادرست <span class="btn-tag">+۵</span></button>
-          <button class="btn btn-icon" id="shareBtn" type="button" aria-label="اشتراک‌گذاری نتیجه">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-              <circle cx="18" cy="5" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="19" r="2.6" />
-              <path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4" />
-            </svg>
-          </button>
-          <span class="toast" id="toast" role="status" aria-live="polite"></span>
+        <div class="demo-row">
+          <span class="demo-label">آزمایش سریع:</span>
+          <button class="btn btn-ghost btn-xs" id="answerBtn" type="button">پاسخ درست <span class="btn-tag">+۲۵</span></button>
+          <button class="btn btn-ghost btn-xs" id="wrongBtn" type="button">نادرست <span class="btn-tag">+۵</span></button>
         </div>
 
         <div class="badges">
           <span class="badge">🔥 ۴ روز پیاپی</span>
           <span class="badge" id="badge10">🎯 ۱۰ پاسخ درست</span>
-          <span class="badge locked">🧭 کشف ۳ دسته</span>
           <span class="badge locked" id="badge50">🏛 ۵۰ پاسخ درست</span>
         </div>
-      </div>
-
-      <!-- آمار -->
-      <div class="panel stats-card reveal" style="--d:80ms">
-        <div class="stat">
-          <span class="stat-ico">✓</span>
-          <div class="stat-body"><b id="statCorrect">۰</b><span>پاسخ درست</span></div>
-        </div>
-        <div class="stat">
-          <span class="stat-ico">✎</span>
-          <div class="stat-body"><b id="statTotal">۰</b><span>کل پاسخ‌ها</span></div>
-        </div>
-        <div class="stat">
-          <span class="stat-ico">%</span>
-          <div class="stat-body"><b id="statAccuracy">۰٪</b><span>دقت پاسخ‌ها</span></div>
-        </div>
-        <p class="hint">امتیاز هر پاسخ درست <b>۲۵</b> و پاسخ نادرست <b>۵</b> است.</p>
       </div>
 
       <!-- نقشه -->
@@ -253,7 +198,7 @@
       </div>
 
       <!-- دسته انتخابی -->
-      <div class="panel detail-card reveal" style="--d:80ms" id="detail">
+      <div class="panel detail-card reveal" id="detail" style="--d:80ms">
         <div class="detail-empty" id="detailEmpty">
           <span class="detail-ico" aria-hidden="true">◎</span>
           <p>روی یکی از نقطه‌های نقشه بزن</p>

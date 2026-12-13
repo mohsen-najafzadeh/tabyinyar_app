@@ -172,15 +172,15 @@
   ];
 
   var SCORE_API = ''; /* آدرس API ذخیره امتیاز — نمونه در server/worker.js */
-  var STORE_KEY = 'tabyinyar:score:v1';
+  var STORE_KEY = 'tabyinyar:score:v2';
 
-  /* مقادیر نمایشی اولین بازدید (خارج از ایتا) */
-  var state = { points: 240, answered: 18, correct: 15 };
+  /* کاربر تازه از سطح اول شروع می‌کند */
+  var state = { points: 0, answered: 0, correct: 0 };
 
   var el = {
     card:     document.getElementById('levelCard'),
     avatar:   document.getElementById('avatar'),
-    name:     document.getElementById('userName'),
+    name:     document.getElementById('welcomeName'),
     levelTxt: document.getElementById('userLevel'),
     points:   document.getElementById('userPoints'),
     xpText:   document.getElementById('xpText'),
@@ -460,8 +460,8 @@
      کاربر ایتا
      ============================================================ */
   function setUser(fullName, initial, userId) {
-    el.name.textContent = fullName;
-    el.avatar.textContent = initial;
+    if (el.name) el.name.textContent = fullName;
+    if (el.avatar) el.avatar.textContent = initial;
 
     var hName = document.getElementById('hName');
     var hAvatar = document.getElementById('hAvatar');
