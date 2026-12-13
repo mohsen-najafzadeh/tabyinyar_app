@@ -41,10 +41,29 @@
     backdrop-filter:blur(8px);
     border-bottom:1px solid var(--line);
   }
-  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-  .brand{font-weight:800;font-size:17px;margin:0}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
+  .brand{font-weight:800;font-size:17px;margin:0;white-space:nowrap}
   .brand b{color:var(--accent)}
-  .version{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+
+  /* کاربر در سربرگ */
+  .huser{
+    display:inline-flex;align-items:center;gap:7px;max-width:62%;
+    font:inherit;font-size:12px;font-weight:600;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px 4px 6px;cursor:pointer;
+  }
+  .huser:hover{border-color:var(--green)}
+  .hava{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-size:11px;font-weight:800;
+  }
+  .hname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hdot{
+    flex:0 0 auto;width:6px;height:6px;border-radius:50%;
+    background:var(--green);box-shadow:0 0 0 3px rgba(47,111,99,.15);
+  }
+  .hdot[hidden]{display:none}
 
   /* هیرو */
   .hero{padding:28px 0 8px}
@@ -236,7 +255,12 @@
 <header class="site-header">
   <div class="wrap">
     <p class="brand">تبیین <b>یار</b></p>
-    <span class="version">MVP 0.1</span>
+
+    <button class="huser" id="huser" type="button" aria-label="اطلاعات کاربر">
+      <span class="hdot" id="hDot" hidden></span>
+      <span class="hname" id="hName">مهمان</span>
+      <span class="hava" id="hAvatar">م</span>
+    </button>
   </div>
 </header>
 
@@ -593,24 +617,62 @@
   document.getElementById('answerBtn').addEventListener('click', function () { answer(true); });
   document.getElementById('wrongBtn').addEventListener('click', function () { answer(false); });
 
-  /* نام کاربر از کیت توسعه ایتا (در صورت باز شدن داخل برنامک) */
+  /* کاربر ایتا: نام در سربرگ و در کارت امتیاز */
+  var wa = null;
+
+  function setUser(fullName, initial, userId) {
+    el.name.textContent = fullName;
+    el.avatar.textContent = initial;
+
+    var hName = document.getElementById('hName');
+    var hAvatar = document.getElementById('hAvatar');
+    hName.textContent = fullName;
+    hAvatar.textContent = initial;
+
+    if (userId) hAvatar.title = 'شناسه کاربر: ' + userId;
+  }
+
   function initEitaa() {
     try {
-      var wa = window.Eitaa && window.Eitaa.WebApp;
+      wa = window.Eitaa && window.Eitaa.WebApp;
       if (!wa) return;
 
-      var user = wa.initDataUnsafe && wa.initDataUnsafe.user;
+      var user = (wa.initDataUnsafe || {}).user;
       if (user) {
         var full = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
         if (full) {
-          el.name.textContent = full;
-          el.avatar.textContent = full.charAt(0);
+          setUser(full, full.charAt(0), user.id);
+          document.getElementById('hDot').hidden = false;
         }
       }
 
+      /* هماهنگی ظاهر برنامک با صفحه */
       if (typeof wa.setHeaderColor === 'function') wa.setHeaderColor('#a8442a');
+      if (typeof wa.setBackgroundColor === 'function') wa.setBackgroundColor('#faf7f2');
+      if (typeof wa.expand === 'function') wa.expand();
+      if (typeof wa.ready === 'function') wa.ready();
     } catch (e) { /* بیرون از ایتا نادیده گرفته می‌شود */ }
   }
+
+  /* کلیک روی کاربر: نمایش اطلاعات یا رفتن به کارت سطح */
+  document.getElementById('huser').addEventListener('click', function () {
+    var user = wa && wa.initDataUnsafe && wa.initDataUnsafe.user;
+
+    if (wa && user) {
+      try {
+        wa.showAlert(
+          'نام: ' + [user.first_name, user.last_name].filter(Boolean).join(' ') +
+          '\nشناسه: ' + user.id +
+          '\nپلتفرم: ' + (wa.platform || '-') +
+          '\nنسخه کیت: ' + (wa.version || '-')
+        );
+        return;
+      } catch (e) { /* ادامه با اسکرول */ }
+    }
+
+    var level = document.getElementById('level');
+    if (level) level.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   initEitaa();
   render();
