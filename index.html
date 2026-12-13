@@ -8,6 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet" />
+<!-- کیت توسعه برنامک ایتا -->
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
 <style>
   :root{
     --bg:#faf7f2;
@@ -134,6 +136,94 @@
   summary::marker{color:var(--accent)}
   details p{margin:8px 0 0;font-size:13.5px;color:var(--body)}
 
+  /* سطح و امتیاز کاربر */
+  .level-card{
+    margin:18px 0 0;background:var(--card);
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;position:relative;overflow:hidden;
+  }
+  .level-card::after{
+    content:"";position:absolute;inset-block-start:-60px;inset-inline-start:-40px;
+    width:160px;height:160px;border-radius:50%;
+    background:radial-gradient(circle,rgba(168,68,42,.14),transparent 70%);
+    pointer-events:none;
+  }
+  .level-card.pulse{animation:pulse .7s ease}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(47,111,99,.35)}
+    100%{box-shadow:0 0 0 14px rgba(47,111,99,0)}
+  }
+
+  .lvl-head{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .avatar{
+    flex:0 0 auto;width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--accent);color:#fff;font-weight:800;font-size:18px;
+  }
+  .who{flex:1;min-width:0}
+  .who .name{margin:0;font-size:14.5px;font-weight:700}
+  .who .sub{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .pts{
+    flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);
+    background:rgba(168,68,42,.09);border-radius:999px;padding:5px 11px;
+  }
+
+  .xp{margin-top:14px}
+  .xp-row{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+  .xp-row b{color:var(--ink)}
+  .bar{height:10px;border-radius:999px;background:#efe8dc;overflow:hidden}
+  .bar i{
+    display:block;height:100%;width:0;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),#d1743f);
+    transition:width .6s cubic-bezier(.22,.61,.36,1);
+  }
+
+  .track{display:flex;align-items:flex-start;justify-content:space-between;margin-top:18px;position:relative}
+  .track::before{
+    content:"";position:absolute;top:14px;inset-inline:10%;height:2px;background:#efe8dc;
+  }
+  .step{flex:1;text-align:center;position:relative;z-index:1;line-height:1.6}
+  .dot{
+    width:30px;height:30px;margin:0 auto 6px;border-radius:50%;
+    display:grid;place-items:center;font-size:11.5px;font-weight:700;
+    background:#fff;color:var(--muted);border:2px solid #e3d8c7;
+    transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+  }
+  .step.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .step.current .dot{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+    box-shadow:0 0 0 5px rgba(168,68,42,.14);
+  }
+  .step .nm{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}
+  .step.done .nm,.step.current .nm{color:var(--ink)}
+  .step .th{display:block;font-size:10px;color:var(--muted)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center}
+  .stat b{display:block;font-size:15px;line-height:1.5}
+  .stat span{font-size:10.5px;color:var(--muted)}
+
+  .level-actions{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .btn{
+    font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+    border-radius:12px;padding:9px 14px;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#933a24}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--green);color:var(--green)}
+  .toast{font-size:12px;font-weight:700;color:var(--green);opacity:0;transition:opacity .25s}
+  .toast.show{opacity:1}
+
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .badge-item{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;color:var(--body);
+    background:var(--bg);border:1px solid var(--line);
+    border-radius:999px;padding:4px 10px;
+  }
+  .badge-item.locked{opacity:.5}
+
   footer{
     margin-top:32px;padding:22px 0 30px;
     border-top:1px solid var(--line);
@@ -160,6 +250,57 @@
       <div class="search">
         <label for="q" style="position:absolute;right:-9999px">جست‌وجو در موضوعات</label>
         <input id="q" type="search" placeholder="جست‌وجو در موضوعات… (مثلاً صفویه)" autocomplete="off" />
+      </div>
+    </section>
+
+    <!-- سطح و امتیاز -->
+    <section id="level" aria-label="سطح و امتیاز کاربر">
+      <div class="level-card" id="levelCard">
+        <div class="lvl-head">
+          <div class="avatar" id="avatar">م</div>
+          <div class="who">
+            <p class="name" id="userName">کاربر مهمان</p>
+            <p class="sub" id="userLevel">سطح ۱ · رهرو</p>
+          </div>
+          <span class="pts" id="userPoints">۰ امتیاز</span>
+        </div>
+
+        <div class="xp">
+          <div class="xp-row">
+            <span id="xpText">۰ امتیاز تا سطح بعد</span>
+            <span id="xpPct">۰٪</span>
+          </div>
+          <div class="bar" role="progressbar" aria-label="پیشرفت سطح" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xpWrap">
+            <i id="xpBar" style="width:0%"></i>
+          </div>
+        </div>
+
+        <div class="track" id="track">
+          <div class="step" data-step="0"><span class="dot">۱</span><span class="nm">رهرو</span><span class="th">۰</span></div>
+          <div class="step" data-step="1"><span class="dot">۲</span><span class="nm">پرسشگر</span><span class="th">۱۰۰</span></div>
+          <div class="step" data-step="2"><span class="dot">۳</span><span class="nm">پژوهشگر</span><span class="th">۳۰۰</span></div>
+          <div class="step" data-step="3"><span class="dot">۴</span><span class="nm">تحلیل‌گر</span><span class="th">۶۰۰</span></div>
+          <div class="step" data-step="4"><span class="dot">۵</span><span class="nm">تبیین‌گر</span><span class="th">۱۰۰۰</span></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b id="statCorrect">۰</b><span>پاسخ درست</span></div>
+          <div class="stat"><b id="statTotal">۰</b><span>کل پاسخ‌ها</span></div>
+          <div class="stat"><b id="statAccuracy">۰٪</b><span>دقت</span></div>
+        </div>
+
+        <div class="level-actions">
+          <button class="btn btn-primary" id="answerBtn" type="button">پاسخ درست (+۲۵)</button>
+          <button class="btn btn-ghost" id="wrongBtn" type="button">پاسخ نادرست (+۵)</button>
+          <span class="toast" id="toast" role="status" aria-live="polite"></span>
+        </div>
+
+        <div class="badges">
+          <span class="badge-item">🔥 ۴ روز پیاپی</span>
+          <span class="badge-item">🎯 ۱۰ پاسخ درست</span>
+          <span class="badge-item locked">🧭 کشف ۳ دسته</span>
+          <span class="badge-item locked">🏛 ۵۰ پاسخ درست</span>
+        </div>
       </div>
     </section>
 
@@ -340,6 +481,139 @@
 
     empty.hidden = shown > 0;
   });
+})();
+</script>
+
+<script>
+/* سطح کاربری و امتیاز — نسخه نمایشی (گرافیک) */
+(function () {
+  var LEVELS = [
+    { min: 0,    name: 'رهرو' },
+    { min: 100,  name: 'پرسشگر' },
+    { min: 300,  name: 'پژوهشگر' },
+    { min: 600,  name: 'تحلیل‌گر' },
+    { min: 1000, name: 'تبیین‌گر' }
+  ];
+
+  var state = { points: 240, answered: 18, correct: 15 };
+
+  var el = {
+    card:      document.getElementById('levelCard'),
+    avatar:    document.getElementById('avatar'),
+    name:      document.getElementById('userName'),
+    levelTxt:  document.getElementById('userLevel'),
+    points:    document.getElementById('userPoints'),
+    xpText:    document.getElementById('xpText'),
+    xpPct:     document.getElementById('xpPct'),
+    xpBar:     document.getElementById('xpBar'),
+    xpWrap:    document.getElementById('xpWrap'),
+    steps:     Array.prototype.slice.call(document.querySelectorAll('.step')),
+    correct:   document.getElementById('statCorrect'),
+    total:     document.getElementById('statTotal'),
+    accuracy:  document.getElementById('statAccuracy'),
+    toast:     document.getElementById('toast')
+  };
+
+  function fa(n) {
+    return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[+d]; });
+  }
+
+  function levelIndex(points) {
+    var i = 0;
+    for (var k = 0; k < LEVELS.length; k++) {
+      if (points >= LEVELS[k].min) i = k;
+    }
+    return i;
+  }
+
+  var toastTimer;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2400);
+  }
+
+  function render() {
+    var i = levelIndex(state.points);
+    var cur = LEVELS[i];
+    var next = LEVELS[i + 1];
+    var pct;
+
+    el.levelTxt.textContent = 'سطح ' + fa(i + 1) + ' · ' + cur.name;
+    el.points.textContent = fa(state.points) + ' امتیاز';
+
+    if (next) {
+      pct = Math.round((state.points - cur.min) / (next.min - cur.min) * 100);
+      el.xpText.textContent = fa(next.min - state.points) + ' امتیاز تا سطح ' + next.name;
+    } else {
+      pct = 100;
+      el.xpText.textContent = 'بالاترین سطح را گرفته‌ای';
+    }
+
+    el.xpBar.style.width = pct + '%';
+    el.xpPct.textContent = fa(pct) + '٪';
+    el.xpWrap.setAttribute('aria-valuenow', String(pct));
+
+    el.steps.forEach(function (s, k) {
+      s.classList.toggle('done', k < i);
+      s.classList.toggle('current', k === i);
+      s.querySelector('.dot').textContent = k < i ? '✓' : fa(k + 1);
+    });
+
+    el.correct.textContent = fa(state.correct);
+    el.total.textContent = fa(state.answered);
+    el.accuracy.textContent = fa(Math.round(state.correct / state.answered * 100)) + '٪';
+  }
+
+  function answer(isCorrect) {
+    var before = levelIndex(state.points);
+
+    state.answered++;
+    if (isCorrect) {
+      state.correct++;
+      state.points += 25;
+    } else {
+      state.points += 5;
+    }
+
+    render();
+
+    var after = levelIndex(state.points);
+    if (after > before) {
+      el.card.classList.remove('pulse');
+      void el.card.offsetWidth;
+      el.card.classList.add('pulse');
+      toast('🎉 به سطح ' + LEVELS[after].name + ' رسیدی');
+    } else {
+      toast(isCorrect ? '+۲۵ امتیاز' : '+۵ امتیاز (تلاش)');
+    }
+  }
+
+  document.getElementById('answerBtn').addEventListener('click', function () { answer(true); });
+  document.getElementById('wrongBtn').addEventListener('click', function () { answer(false); });
+
+  /* نام کاربر از کیت توسعه ایتا (در صورت باز شدن داخل برنامک) */
+  function initEitaa() {
+    try {
+      var wa = window.Eitaa && window.Eitaa.WebApp;
+      if (!wa) return;
+
+      var user = wa.initDataUnsafe && wa.initDataUnsafe.user;
+      if (user) {
+        var full = [user.first_name, user.last_name].filter(Boolean).join(' ').trim();
+        if (full) {
+          el.name.textContent = full;
+          el.avatar.textContent = full.charAt(0);
+        }
+      }
+
+      if (typeof wa.setHeaderColor === 'function') wa.setHeaderColor('#a8442a');
+    } catch (e) { /* بیرون از ایتا نادیده گرفته می‌شود */ }
+  }
+
+  initEitaa();
+  render();
 })();
 </script>
 </body>
